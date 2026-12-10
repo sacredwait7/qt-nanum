@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 묵상 · 매일성경과 함께</title>
+<style>
+@font-face {
+  font-family: 'DevotionSerif';
+  src: local('Noto Serif KR'), local('Nanum Myeongjo');
+}
+
+:root {
+  --paper: #eff1ee;
+  --paper-raise: #e6e9e4;
+  --ink: #232a2e;
+  --ink-soft: #4b565a;
+  --ink-faint: #7a8488;
+  --accent-gold: #a3721f;
+  --accent-indigo: #46577a;
+  --line: #cfd3cd;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14181b;
+    --paper-raise: #1b2024;
+    --ink: #e7e4da;
+    --ink-soft: #a9b0ae;
+    --ink-faint: #6f7876;
+    --accent-gold: #e3ac5c;
+    --accent-indigo: #8c9ec7;
+    --line: #2a3033;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.75;
+}
+
+.page { max-width: 700px; margin: 0 auto; padding: 0 24px 100px; }
+
+.dawn-rule {
+  height: 4px; width: 100%;
+  background: linear-gradient(90deg, var(--accent-indigo) 0%, var(--accent-gold) 100%);
+}
+
+header.sheet { padding: 56px 0 32px; border-bottom: 1px solid var(--line); }
+
+.eyebrow {
+  font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint);
+  font-variant-numeric: tabular-nums; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap;
+}
+.eyebrow .dot { color: var(--line); }
+
+h1.ref {
+  font-family: 'DevotionSerif', 'Noto Serif KR', 'Nanum Myeongjo', Georgia, serif;
+  font-weight: 600; font-size: clamp(28px, 5vw, 38px); line-height: 1.3;
+  text-wrap: balance; margin: 18px 0 8px; color: var(--ink);
+}
+.ref .range {
+  color: var(--accent-gold); font-weight: 500; font-size: 0.56em; display: block;
+  margin-top: 8px; letter-spacing: 0.01em;
+}
+
+.hook {
+  font-family: 'DevotionSerif', 'Noto Serif KR', serif;
+  font-size: 16.5px; font-style: italic; color: var(--ink-soft);
+  line-height: 1.85; margin: 20px 0 0; max-width: 58ch;
+}
+
+section.block { padding: 36px 0; border-bottom: 1px solid var(--line); }
+section.block:last-of-type { border-bottom: none; }
+
+.block-label {
+  display: flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.1em;
+  color: var(--accent-indigo); font-weight: 600; margin-bottom: 16px;
+}
+.block-label .num {
+  font-family: 'DevotionSerif', 'Noto Serif KR', serif; font-size: 15px; color: var(--accent-gold);
+}
+
+section.block p { margin: 0 0 14px; font-size: 16.5px; color: var(--ink); max-width: 64ch; }
+section.block p:last-child { margin-bottom: 0; }
+section.block p.lede { font-size: 17.5px; color: var(--ink-soft); }
+
+.point-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.point-list li { display: flex; gap: 14px; font-size: 16.5px; max-width: 64ch; }
+.point-list .tag {
+  flex: none; font-family: 'DevotionSerif', 'Noto Serif KR', serif; font-size: 14px;
+  color: var(--accent-gold); padding-top: 1px; min-width: 34px;
+}
+
+.note-box {
+  background: var(--paper-raise); padding: 18px 20px; font-size: 14.5px; color: var(--ink-soft);
+}
+.note-box ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+.note-box li::marker { color: var(--accent-indigo); }
+
+.grace-box {
+  background: var(--paper-raise); border-left: 3px solid var(--accent-gold); padding: 18px 20px;
+  margin-top: 6px; font-size: 16px; color: var(--ink-soft);
+}
+
+.apply-list { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.apply-list li { display: flex; gap: 14px; font-size: 16.5px; }
+.apply-list li::before {
+  content: ''; flex: none; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%;
+  background: var(--accent-gold);
+}
+
+.pullquote {
+  font-family: 'DevotionSerif', 'Noto Serif KR', serif; font-size: clamp(19px, 3vw, 23px);
+  line-height: 1.6; color: var(--ink); text-wrap: balance; margin: 0; padding-left: 20px;
+  border-left: 3px solid var(--accent-indigo);
+}
+
+.questions { list-style: none; margin: 0; padding: 0; counter-reset: q; display: flex; flex-direction: column; gap: 16px; }
+.questions li {
+  counter-increment: q; display: flex; gap: 14px; font-size: 16.5px; max-width: 62ch;
+}
+.questions li::before {
+  content: counter(q); flex: none; width: 24px; height: 24px; border-radius: 50%;
+  border: 1px solid var(--accent-gold); color: var(--accent-gold); font-size: 12.5px;
+  display: flex; align-items: center; justify-content: center; font-family: 'DevotionSerif', serif;
+}
+
+.prayer {
+  font-family: 'DevotionSerif', 'Noto Serif KR', serif; font-size: 16px; line-height: 1.9;
+  color: var(--ink-soft); padding: 26px 0 4px;
+}
+
+footer.sheet { padding-top: 32px; font-size: 12.5px; color: var(--ink-faint); line-height: 1.8; }
+footer.sheet a { color: var(--accent-indigo); }
+
+.back-nav { font-size: 13px; padding: 20px 0 0; margin: 0; }
+.back-nav a { color: var(--accent-indigo); text-decoration: none; }
+.back-nav a:hover { text-decoration: underline; }
+.back-nav .sep { color: var(--line); margin: 0 8px; }
+
+@media (max-width: 480px) {
+  header.sheet { padding: 40px 0 28px; }
+  section.block { padding: 28px 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="dawn-rule"></div>
+<div class="page">
+
+  <p class="back-nav"><a href="index.html">← 지난 묵상 목록</a><span class="sep">·</span><a href="../index.html">오늘의 묵상 →</a></p>
+
+  <header class="sheet">
+    <div class="eyebrow">
+      <span>매일성경 묵상</span><span class="dot">·</span><span>2026.09.04 (금)</span>
+      <span class="dot">·</span><span>기억은 사라져도, 언약은 사라지지 않는다</span>
+    </div>
+    <h1 class="ref">여호수아가 잠들고, 알지 못하는 세대가 일어나다<span class="range">사사기(Judges) 2:1–2:10</span></h1>
+    <p class="hook">
+      내가 세운 언약을 영원히 어기지 아니하리니, 너희는 내 목소리를 듣지 아니하였도다(2:1–2)<br>
+      그러므로 그들이 너희 옆구리의 가시와 신들의 올무가 되게 하리라(2:3)<br>
+      백성이 소리 높여 울며 그 곳의 이름을 보김이라 하다(2:4–5)<br>
+      여호수아가 죽고, 그 후에 일어난 다른 세대는 여호와를 알지 못하였더라(2:8–10).
+    </p>
+  </header>
+
+  <section class="block">
+    <div class="block-label"><span class="num">1</span>복음주의 관점</div>
+    <p class="lede">여호와의 사자가 길갈에서 보김으로 올라와 말합니다. "내가 너희를 애굽에서 올라오게 하여... 내가 이르기를 내가 너희와 세운 언약을 영원히 어기지 아니하리니"(1절). 출애굽과 가나안 입성, 그 모든 과정을 이끄신 것이 자신임을 상기시키며 시작되는 이 말씀은 곧바로 정면의 질책으로 바뀝니다. "너희는 이 땅 주민과 언약을 맺지 말고 그들의 제단들을 헐라 하였거늘 너희가 내 목소리를 듣지 아니하였도다 그리하였으니 어찌함이냐"(2절). 사사기 1장 전체에 걸쳐 반복되던 "쫓아내지 못하매"라는 인간의 무능의 언어가, 여기서는 하나님 자신의 입을 통해 "내 목소리를 듣지 아니하였도다"라는 불순종의 언어로 명명됩니다.</p>
+    <p>3절에서 이 불순종은 심판으로 이어집니다. "내가 그들을 너희 앞에서 쫓아내지 아니하리니 그들이 너희 옆구리에 가시가 될 것이며 그들의 신들이 너희에게 올무가 되리라." 주목할 것은 이것이 새로운 형벌이 아니라는 사실입니다. 이스라엘이 스스로 택했던 것 — 가나안 족속과 함께 거하는 것 — 을 하나님께서 그대로 확정해 주신 것뿐입니다. 그들의 타협이 이제는 되돌릴 수 없는 조건이 됩니다. 죄의 무서움은 종종 새로운 재앙이 아니라, 우리가 원했던 것을 하나님께서 그대로 허락하실 때 드러납니다.</p>
+    <p>4-5절, 백성의 반응은 격렬합니다. "여호와의 사자가 이스라엘 모든 자손에게 이 말씀을 이르매 백성이 소리를 높여 운지라 그러므로 그 곳을 이름하여 보김이라 하니라." 보김은 "우는 자들"이라는 뜻입니다. 그들은 울고, 제사를 드립니다. 그러나 본문은 조심스럽게 멈춥니다. 눈물 이후에 실제로 무엇이 바뀌었는지, 본문은 말하지 않습니다. 감정의 격발과 삶의 방향 전환은 다른 일입니다.</p>
+    <p>6절부터 본문은 갑자기 시간을 거슬러 올라갑니다. "전에 여호수아가 백성을 보내매... 백성이 여호수아가 사는 날 동안과 여호수아 뒤에 생존한 장로들... 사는 날 동안에 여호와를 섬겼더라"(6-7절). 그리고 "여호와의 종 눈의 아들 여호수아가 백십 세에 죽으매"(8절), 그 세대 전체가 조상들에게로 돌아갑니다. 이 회고는 애가처럼 읽힙니다. 하나님께서 행하신 큰일을 직접 본 사람들이 살아 있는 동안에는 신앙이 이어졌다는 것, 그러나 그 목격의 세대가 사라지면 무슨 일이 일어나는지를 본문은 다음 한 절로 요약합니다.</p>
+    <p>"그 세대의 사람도 다 그 조상들에게로 돌아갔고 그 후에 일어난 다른 세대는 여호와를 알지 못하며 여호와께서 이스라엘을 위하여 행하신 일도 알지 못하였더라"(10절). 사사기 전체의 문을 여는 이 진단은, 문제의 뿌리가 정보의 부재가 아니라 관계의 부재였음을 보여줍니다. 그들은 출애굽 이야기를 들어보지 못한 것이 아니라, 그 하나님을 인격적으로 알지 못했습니다. 그럼에도 본문의 시작을 다시 보면, 심판을 선언하시는 그 하나님이 먼저 "내가 세운 언약을 영원히 어기지 아니하리니"(1절)라고 말씀하셨다는 사실이 남습니다. 이스라엘의 기억은 끊어졌어도, 하나님의 언약은 끊어지지 않았습니다.</p>
+  </section>
+
+  <section class="block">
+    <div class="block-label"><span class="num">2</span>하나님의 구속사 관점</div>
+    <p class="lede">영원히 어기지 않으시겠다는 좁은 언약의 말씀에서 결코 자기를 부인하실 수 없는 그리스도의 신실하심으로, 가시와 올무가 된 심판에서 가시관을 쓰고 저주를 짊어지신 그리스도로, 눈물로 그친 회개에서 참된 회개를 이루시는 성령의 역사로, 죽어 사라진 여호수아에서 영원히 살아 계셔 중보하시는 참 여호수아 예수님으로, 알지 못한 세대의 비극에서 마음에 새겨지는 새 언약의 지식으로 — 오늘 본문은 한 세대의 단절을 넘어 그리스도 안에서 결코 끊어지지 않는 언약의 계보를 가리킵니다.</p>
+    <ul class="point-list">
+      <li><span class="tag">첫째</span><span>2:1 "내가 너희와 세운 언약을 영원히 어기지 아니하리니" — 이스라엘의 불순종을 꾸짖으시는 그 순간에도 먼저 선언되는 이 언약의 신실하심은 "우리는 미쁨이 없을지라도 주는 항상 미쁘시니 자기를 부인하실 수 없으시리라"(딤후 2:13)는 말씀으로 이어져, 사람의 실패가 하나님의 신실하심을 무너뜨리지 못함을 보여줍니다.</span></li>
+      <li><span class="tag">둘째</span><span>2:3 "그들이 너희 옆구리에 가시가 될 것이며" — 이스라엘의 타협이 스스로를 찌르는 가시가 된 이 심판은, 마침내 "가시나무로 관을 엮어 그 머리에 씌우고"(마 27:29) 우리가 마땅히 받아야 할 찌름과 저주를 대신 짊어지신 그리스도 안에서, 심판의 가시가 은혜의 자리로 역전됨을 가리킵니다.</span></li>
+      <li><span class="tag">셋째</span><span>2:4-5 백성이 소리 높여 울며 제사를 드렸으나 삶의 변화는 기록되지 않은 이 장면은 "세상 근심은 사망을 이루는 것이요 하나님의 뜻대로 하는 근심은... 회개를 이루는 것"(고후 7:10)이라는 구별을 미리 비추며, 감정을 넘어 마음을 실제로 새롭게 하시는 성령의 일하심이 필요함을 예비적으로 드러냅니다.</span></li>
+      <li><span class="tag">넷째</span><span>2:8 "여호와의 종 눈의 아들 여호수아가 백십 세에 죽으매" — 백성을 이끌던 지도자마저 죽음 앞에 무력했던 이 장면은, 히브리어로 같은 이름을 지닌 예수(여호수아, 예슈아)께서 "죽음으로 말미암아 항상 있지 못하되 예수는 영원히 계시므로... 항상 살아 계셔 그들을 위하여 간구하심이라"(히 7:23-25) 결코 죽지 않으실 참된 인도자이심을 대조적으로 가리킵니다.</span></li>
+      <li><span class="tag">다섯째</span><span>2:10 "다른 세대는 여호와를 알지 못하며" — 세대를 건너지 못한 신앙의 단절은 "그 날 후에 내가 이스라엘 집에 세울 언약은... 내가 나의 법을 그들의 속에 두며 그들의 마음에 기록하여... 내가 그들의 하나님이 되고 그들은 내 백성이 되리라"(렘 31:33, 히 8:10)는 새 언약의 약속으로 응답되어, 전해 듣는 지식이 아니라 마음에 새겨지는 인격적 앎을 그리스도께서 이루심을 보여줍니다.</span></li>
+    </ul>
+    <p style="margin-top:18px">그러므로 오늘 본문은 한 세대의 불순종과 다음 세대의 단절을 기록하는 데서 그치지 않고, 사람이 어겨도 결코 어기지 않으시는 언약과, 심판의 가시를 대신 짊어지신 십자가와, 눈물을 넘어 마음을 새롭게 하시는 성령과, 결코 죽지 않으실 참된 여호수아와, 마음에 새겨지는 새 언약의 지식을 함께 가리킵니다. 보김에서 울던 이스라엘처럼 우리 역시 스스로는 이어가지 못할 신앙의 계보를, 이미 영원히 살아 계셔 우리를 아시고 우리로 자신을 알게 하시는 그리스도 안에서만 참으로 이어갈 수 있습니다.</p>
+  </section>
+
+  <section class="block">
+    <div class="block-label"><span class="num">3</span>주석 노트 (핵심만)</div>
+    <div class="note-box">
+      <ul>
+        <li>보김("우는 자들")이라는 지명은 이 사건에서 유래한 이름으로, 정확한 위치는 본문에 명시되지 않으며 길갈 인근으로 추정될 뿐임.</li>
+        <li>문학 구조상 2:1-5는 사사기 전체의 신학적 서언 역할을 하고, 2:6-10은 여호수아 24:28-31의 결말부를 거의 그대로 반복하여 여호수아 시대의 마감과 사사 시대의 시작을 잇는 문학적 경첩 구실을 함.</li>
+        <li>10절 "알지 못하며"(히브리어 야다)는 단순한 정보적 지식이 아니라 인격적·관계적 경험을 뜻하는 동사로, 이 세대의 문제는 무지가 아니라 언약 관계의 단절이었음을 드러냄.</li>
+        <li>"여호와의 사자"(말라크 여호와)는 1절에서 "내가 너희를 애굽에서 올라오게 하여"라며 하나님 자신처럼 1인칭으로 말하는 독특한 표현으로, 신현현적 존재로 이해하는 해석이 오래전부터 있어 왔음.</li>
+        <li>6-9절은 시간순으로 이어지는 서술이 아니라 앞선 사건들의 배경을 설명하는 회고적 삽입으로, 사사기 저자가 독자에게 "왜 이렇게 되었는가"를 설명하기 위해 의도적으로 배치한 구조임.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-label"><span class="num">4</span>은혜의 관점으로 적용</div>
+    <p>이 본문 앞에서 우리 마음에 쉽게 올라오는 것은, 다음 세대에게 신앙을 "제대로 전해주지 못하면 어쩌나" 하는 조바심이나, 나 자신이 부모 세대의 이야기만 전해 들었을 뿐 정작 인격적으로는 주님을 잘 모르는 것 같다는 불안입니다. 이 불안은 결국 신앙을 내가 얼마나 잘 기억하고 얼마나 잘 전달하느냐의 문제로 만들어 버립니다. 그러나 오늘 본문의 첫 마디는 바로 그 지점에서 우리를 붙듭니다. "내가 세운 언약을 영원히 어기지 아니하리니"(1절) — 언약을 지키는 주체는 처음부터 우리의 기억력이 아니라 하나님 자신이셨습니다. 내가 신앙을 완벽하게 전수하지 못할까 두려워하는 대신, 나를 붙들고 계신 분이 결코 자기를 부인하실 수 없는 그분이라는 사실에 오늘 다시 쉴 수 있습니다.</p>
+    <ul class="apply-list">
+      <li>오늘 내 신앙이 누군가에게 전해 들은 이야기에 머물러 있지는 않은지, 주님과의 인격적 만남을 구체적으로 구해봅니다.</li>
+      <li>눈물이나 후회로만 그치고 실제 행동으로 이어지지 못했던 일이 있다면, 오늘 한 가지만이라도 구체적인 순종의 걸음으로 바꿔봅니다.</li>
+      <li>다음 세대에게 신앙을 잘 전해야 한다는 부담 대신, 그들을 붙드시는 분도 결국 나를 붙드신 그 신실하신 하나님이심을 오늘 기도로 맡깁니다.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <div class="block-label"><span class="num">5</span>마음에 둘 한 문장</div>
+    <p class="pullquote">당신이 잊었을지라도 주는 언약을 잊지 않으시니, 신앙은 전해 들은 이야기가 아니라 오늘 그분을 인격적으로 아는 데서 다시 시작된다.</p>
+  </section>
+
+  <section class="block">
+    <div class="block-label"><span class="num">6</span>함께 나눌 질문</div>
+    <ul class="questions">
+      <li>"다른 세대는 여호와를 알지 못하며 여호와께서 이스라엘을 위하여 행하신 일도 알지 못하였더라"(10절)는 말씀 앞에서, 나의 신앙은 누군가에게 전해 들은 이야기에 더 가까운가요, 인격적으로 경험한 만남에 더 가까운가요? 구체적으로 나눠봅시다.</li>
+      <li>보김에서 백성은 소리 높여 울었지만 본문은 그 이후 삶이 바뀌었다고 말하지 않습니다(4-5절). 나에게도 감정적 후회로만 그치고 실제 행동의 변화로 이어지지 못한 영역이 있다면 무엇인가요?</li>
+    </ul>
+  </section>
+
+  <p class="prayer">
+    주님, 제가 신앙의 이야기를 전해 듣는 자리에만 머물지 않고 주님을 인격적으로 알아가게 하소서. 저의 눈물이 감정에서 그치지 않고 삶을 바꾸는 순종으로 이어지게 하시며, 제가 흔들리고 잊을 때에도 결코 어기지 않으시는 주님의 언약을 오늘 다시 붙들게 하소서. 예수님의 이름으로 기도합니다. 아멘.
+  </p>
+
+  <footer class="sheet">
+    본문 전문은 각자 성경앱으로 함께 읽어요. 성경 본문·타 해설 저작권 보호를 위해 구절 표기만 하였습니다. 오늘의 본문 참조는 <a href="https://sum.su.or.kr:8888" target="_blank" rel="noopener">성서유니온 &lt;매일성경&gt;</a> 묵상일정을 따릅니다(사사기 2:1–2:10). 위 글은 원 해설을 인용하지 않고 새로 작성한 개인·공동체 나눔용 묵상입니다.
+  </footer>
+
+</div>
+</body>
+</html>
