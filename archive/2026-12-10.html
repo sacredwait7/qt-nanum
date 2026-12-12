@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 묵상 · 매일성경과 함께</title>
+<style>
+@font-face {
+  font-family: 'DevotionSerif';
+  src: local('Noto Serif KR'), local('Nanum Myeongjo');
+}
+
+:root {
+  --paper: #eff1ee;
+  --paper-raise: #e6e9e4;
+  --ink: #232a2e;
+  --ink-soft: #4b565a;
+  --ink-faint: #7a8488;
+  --accent-gold: #a3721f;
+  --accent-indigo: #46577a;
+  --line: #cfd3cd;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14181b;
+    --paper-raise: #1b2024;
+    --ink: #e7e4da;
+    --ink-soft: #a9b0ae;
+    --ink-faint: #6f7876;
+    --accent-gold: #e3ac5c;
+    --accent-indigo: #8c9ec7;
+    --line: #2a3033;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.75;
+}
+
+.page { max-width: 700px; margin: 0 auto; padding: 0 24px 100px; }
+
+.dawn-rule {
+  height: 4px; width: 100%;
+  background: linear-gradient(90deg, var(--accent-indigo) 0%, var(--accent-gold) 100%);
+}
+
+header.sheet { padding: 56px 0 32px; border-bottom: 1px solid var(--line); }
+
+.eyebrow {
+  font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint);
+  font-variant-numeric: tabular-nums; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap;
+}
+.eyebrow .dot { color: var(--line); }
+
+h1.ref {
+  font-family: 'DevotionSerif', 'Noto Serif KR', 'Nanum Myeongjo', Georgia, serif;
+  font-weight: 600; font-size: clamp(28px, 5vw, 38px); line-height: 1.3;
+  text-wrap: balance; margin: 18px 0 8px; color: var(--ink);
+}
+.ref .range {
+  color: var(--accent-gold); font-weight: 500; font-size: 0.56em; display: block;
+  margin-top: 8px; letter-spacing: 0.01em;
+}
+
+.hook {
+  font-family: 'DevotionSerif', 'Noto Serif KR', serif;
+  font-size: 16.5px; font-style: italic; color: var(--ink-soft);
+  line-height: 1.85; margin: 20px 0 0; max-width: 58ch;
+}
+
+section.block { padding: 36px 0; border-bottom: 1px solid var(--line); }
+section.block:last-of-type { border-bottom: none; }
+
+.block-label {
+  display: flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.1em;
+  color: var(--accent-indigo); font-weight: 600; margin-bottom: 16px;
+}
+.block-label .num {
+  font-family: 'DevotionSerif', 'Noto Serif KR', serif; font-size: 15px; color: var(--accent-gold);
+}
+
+section.block p { margin: 0 0 14px; font-size: 16.5px; color: var(--ink); max-width: 64ch; }
+section.block p:last-child { margin-bottom: 0; }
+section.block p.lede { font-size: 17.5px; color: var(--ink-soft); }
+
+.point-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.point-list li { display: flex; gap: 14px; font-size: 16.5px; max-width: 64ch; }
+.point-list .tag {
+  flex: none; font-family: 'DevotionSerif', 'Noto Serif KR', serif; font-size: 14px;
+  color: var(--accent-gold); padding-top: 1px; min-width: 34px;
+}
+
+.note-box {
+  background: var(--paper-raise); padding: 18px 20px; font-size: 14.5px; color: var(--ink-soft);
+}
+.note-box ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+.note-box li::marker { color: var(--accent-indigo); }
+
+.grace-box {
+  background: var(--paper-raise); border-left: 3px solid var(--accent-gold); padding: 18px 20px;
+  margin-top: 6px; font-size: 16px; color: var(--ink-soft);
+}
+
+.apply-list { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.apply-list li { display: flex; gap: 14px; font-size: 16.5px; }
+.apply-list li::before {
+  content: ''; flex: none; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%;
+  background: var(--accent-gold);
+}
+
+.pullquote {
+  font-family: 'DevotionSerif', 'Noto Serif KR', serif; font-size: clamp(19px, 3vw, 23px);
+  line-height: 1.6; color: var(--ink); text-wrap: balance; margin: 0; padding-left: 20px;
+  border-left: 3px solid var(--accent-indigo);
+}
+
+.questions { list-style: none; margin: 0; padding: 0; counter-reset: q; display: flex; flex-direction: column; gap: 16px; }
+.questions li {
+  counter-increment: q; display: flex; gap: 14px; font-size: 16.5px; max-width: 62ch;
+}
+.questions li::before {
+  content: counter(q); flex: none; width: 24px; height: 24px; border-radius: 50%;
+  border: 1px solid var(--accent-gold); color: var(--accent-gold); font-size: 12.5px;
+  display: flex; align-items: center; justify-content: center; font-family: 'DevotionSerif', serif;
+}
+
+.prayer {
+  font-family: 'DevotionSerif', 'Noto Serif KR', serif; font-size: 16px; line-height: 1.9;
+  color: var(--ink-soft); padding: 26px 0 4px;
+}
+
+footer.sheet { padding-top: 32px; font-size: 12.5px; color: var(--ink-faint); line-height: 1.8; }
+footer.sheet a { color: var(--accent-indigo); }
+
+.back-nav { font-size: 13px; padding: 20px 0 0; margin: 0; }
+.back-nav a { color: var(--accent-indigo); text-decoration: none; }
+.back-nav a:hover { text-decoration: underline; }
+.back-nav .sep { color: var(--line); margin: 0 8px; }
+
+@media (max-width: 480px) {
+  header.sheet { padding: 40px 0 28px; }
+  section.block { padding: 28px 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="dawn-rule"></div>
+<div class="page">
+
+  <p class="back-nav"><a href="index.html">← 지난 묵상 목록</a><span class="sep">·</span><a href="../index.html">오늘의 묵상 →</a></p>
+
+  <header class="sheet">
+    <div class="eyebrow">
+      <span>매일성경 묵상</span><span class="dot">·</span><span>2026.12.10 (목)</span>
+      <span class="dot">·</span><span>놓친 평강의 강, 그래도 쪼개지는 반석</span>
+    </div>
+    <h1 class="ref">"너희는 바벨론에서 나와라" — 처음과 마지막 사이에서 부르시는 구속자<span class="range">이사야(Isaiah) 48:12–48:22</span></h1>
+    <p class="hook">
+      나는 그이니, 나는 처음이요 또 마지막이라(48:12)<br>
+      네가 나의 명령에 주의하였더라면, 네 평강이 강 같았으리라(48:18)<br>
+      바벨론에서 나와라, 여호와께서 그의 종 야곱을 구속하셨다 하라(48:20)<br>
+      그러나 악인에게는 평강이 없다 하셨느니라(48:22).
+    </p>
+  </header>
+
+  <section class="block">
+    <div class="block-label"><span class="num">1</span>복음주의 관점</div>
+    <p class="lede">본문은 "야곱아, 내가 부른 이스라엘아, 나를 들으라"(12절)는 부름으로 열립니다. 듣는 이스라엘은 바벨론 포로의 자리에 앉아 있고, 그들의 귀에는 바벨론의 신들과 점술가들, 제국의 힘이라는 거대한 목소리가 가득합니다. 그 소음 한가운데서 하나님은 자기소개를 하십니다. "나는 그이니 나는 처음이요 또 마지막이라." 역사의 시작에도 계셨고, 바벨론이 무너진 뒤에도 서 계실 분입니다. 지금 눈앞에서 가장 커 보이는 권력은 그 처음과 마지막 사이의 짧은 한 장면에 불과합니다.</p>
+    <p>13절은 그 주장의 근거를 창조에 둡니다. "내 손이 땅의 기초를 정하였고 내 오른손이 하늘을 폈나니 내가 그들을 부르면 그들이 일제히 서느니라." 하늘과 땅이 부름에 대답하여 일어서는 분이 지금 포로 된 백성을 부르고 계십니다. 이어 14–15절에서 하나님은 바벨론을 칠 한 사람, 곧 고레스를 세우셨다고 말씀하십니다. "내가 말하였고 내가 그를 불렀으며 내가 그를 인도하였나니 그 길이 형통하리라." 우상들은 이 일을 미리 말하지 못했지만, 하나님은 아직 일어나지 않은 역사를 이미 말씀으로 확정해 두셨습니다. 이스라엘이 붙들어야 할 것은 정세 분석이나 다수의 전망이 아니라, 먼저 말씀하시고 그대로 이루시는 하나님의 말씀입니다.</p>
+    <p>16절에서는 화자가 미묘하게 바뀝니다. "처음부터 은밀히 말하지 아니하였나니… 이제는 주 여호와께서 나와 그의 영을 보내셨느니라." 하나님의 뜻은 숨겨진 비밀 지식이 아니라 공개적으로 선포된 말씀이었고, 이제 그 말씀을 전할 보냄받은 자가 영과 함께 서 있습니다. 하나님은 백성이 스스로 길을 알아내기를 기다리지 않으시고, 친히 말씀과 사람을 보내어 길을 여십니다.</p>
+    <p>그리고 본문의 정서적 중심이 17–19절에 나옵니다. "나는 네게 유익하도록 가르치고 너를 마땅히 행할 길로 인도하는 네 하나님 여호와라." 바로 다음 문장은 탄식입니다. "네가 나의 명령에 주의하였더라면 네 평강이 강과 같았겠고 네 공의가 바다 물결 같았을 것이며." 마르지 않는 강, 끝없이 밀려오는 물결 — 하나님이 주려 하셨던 삶은 그만큼 넉넉했습니다. 이스라엘은 그것을 자기 판단과 우상에 대한 기대로 바꾸었고, 그 결과가 지금의 포로 생활입니다. 여기서 드러나는 인간의 모습은 하나님보다 내 계산을 더 신뢰하다가, 정작 내가 원했던 평안을 잃어버리는 모습입니다. 그러나 이 탄식은 정죄의 문장이 아니라 아버지의 아픈 마음입니다.</p>
+    <p>그 탄식 바로 뒤에 놀라운 명령이 옵니다. "너희는 바벨론에서 나와서 갈대아인을 피하고 즐거운 소리로 이를 알게 하여… 여호와께서 그의 종 야곱을 구속하셨다 하라"(20절). 백성이 실패했다는 사실이 이야기의 끝이 아닙니다. 구속은 "하셨다"는 완료형으로 선포되고, 21절은 그 근거로 옛 출애굽을 떠올립니다. "그가 그들을 사막으로 통과하게 하시던 때에 그들이 목마르지 아니하였으니… 반석을 쪼개사 물이 솟아나게 하셨느니라." 22절 "악인에게는 평강이 없다"는 경고는 진지하지만, 본문이 가장 크게 외치는 것은 그 앞의 소리입니다. 놓쳐 버린 강 같은 평강을, 하나님은 반석을 쪼개서라도 다시 흘려보내시는 구속자이십니다.</p>
+  </section>
+
+  <section class="block">
+    <div class="block-label"><span class="num">2</span>하나님의 구속사 관점</div>
+    <p class="lede">처음과 마지막이신 하나님에서 알파와 오메가이신 그리스도로, 하늘을 펴신 손에서 만물을 붙드시는 아들로, 영과 함께 보냄받은 자에서 성령으로 기름부음 받으신 메시아로, 놓친 평강의 탄식에서 예루살렘을 보고 우신 예수님으로, 바벨론 탈출 명령에서 새 출애굽으로, 쪼개진 반석에서 생수를 주시는 그리스도로 — 오늘 본문은 포로의 땅에서 이미 십자가의 구속을 미리 비추고 있습니다.</p>
+    <ul class="point-list">
+      <li><span class="tag">첫째</span><span>48:12 "나는 처음이요 또 마지막이라" — 이 자기 선언은 밧모 섬의 요한에게 나타나신 부활하신 그리스도가 "두려워하지 말라 나는 처음이요 마지막이니"(계 1:17), "나는 알파와 오메가요 처음과 마지막이라"(계 22:13)고 말씀하실 때 그대로 그리스도의 이름이 되어, 역사를 시작하고 끝맺는 분이 바로 우리를 위해 죽으셨다 살아나신 예수님이심을 보여줍니다.</span></li>
+      <li><span class="tag">둘째</span><span>48:13 "내 손이 땅의 기초를 정하였고 내 오른손이 하늘을 폈나니" — 창조의 손은 신약에서 "만물이 그에게서 창조되되… 만물이 그 안에 함께 섰느니라"(골 1:16–17), "그의 능력의 말씀으로 만물을 붙드시며"(히 1:3)라고 고백되는 아들의 손으로 드러나며, 그 손이 마침내 못 박힌 손이 되어 우리를 붙드십니다.</span></li>
+      <li><span class="tag">셋째</span><span>48:16 "주 여호와께서 나와 그의 영을 보내셨느니라" — 하나님과 그의 영과 보냄받은 자가 한 문장 안에 함께 등장하는 이 말씀은, 나사렛 회당에서 "주의 성령이 내게 임하셨으니 이는 나에게 기름을 부으사"(눅 4:18, 사 61:1)라고 읽으신 예수님 안에서 온전히 성취되어, 아버지께서 아들을 성령과 함께 보내신 구원의 사역을 미리 비춥니다.</span></li>
+      <li><span class="tag">넷째</span><span>48:18 "네가 나의 명령에 주의하였더라면 네 평강이 강과 같았겠고" — 이 탄식은 예루살렘을 보고 우시며 "너도 오늘 평화에 관한 일을 알았더라면 좋을 뻔하였거니와"(눅 19:42), "암탉이 그 새끼를 날개 아래에 모음 같이 내가 너희의 자녀를 모으려 한 일이 몇 번이더냐"(마 23:37) 하신 그리스도의 눈물로 이어져, 하나님의 마음이 정죄보다 먼저 애통임을 보여줍니다.</span></li>
+      <li><span class="tag">다섯째</span><span>48:20 "바벨론에서 나와서… 여호와께서 그의 종 야곱을 구속하셨다 하라" — 바벨론 탈출은 "그는 우리를 흑암의 권세에서 건져내사 그의 사랑의 아들의 나라로 옮기셨으니"(골 1:13)라는 새 출애굽으로 확장되고, 마지막에는 "내 백성아, 거기서 나와"(계 18:4)라는 최종 부르심으로 완성되어, 구속이 우리의 탈출 노력이 아니라 이미 이루어진 하나님의 일임을 선포합니다.</span></li>
+      <li><span class="tag">여섯째</span><span>48:21 "반석을 쪼개사 물이 솟아나게 하셨느니라" — 광야의 반석을 바울은 "그 반석은 곧 그리스도시라"(고전 10:4)고 해석하고, 예수님은 "누구든지 목마르거든 내게로 와서 마시라… 그 배에서 생수의 강이 흘러나오리라"(요 7:37–38)고 초청하십니다. 18절에서 놓친 "강 같은 평강"은 결국 쪼개지신 그리스도에게서 다시 흘러나옵니다.</span></li>
+    </ul>
+    <p style="margin-top:18px">그러므로 22절의 "악인에게는 평강이 없다"는 말씀은 본문의 마지막 단어이지만 구속사의 마지막 단어는 아닙니다. 평강을 잃은 우리를 위해 "그가 징계를 받으므로 우리는 평화를 누리고"(사 53:5), 이제 "믿음으로 의롭다 하심을 받았으니 우리가 하나님과 더불어 화평을 누리자"(롬 5:1)는 복음이 그 말씀 뒤에 기다리고 있습니다. 이사야 48장은 실패한 포로 백성의 이야기 위에, 처음부터 마지막까지 자기 백성을 구속하시는 하나님의 큰 이야기가 덮여 있음을 보여 줍니다.</p>
+  </section>
+
+  <section class="block">
+    <div class="block-label"><span class="num">3</span>주석 노트 (핵심만)</div>
+    <div class="note-box">
+      <ul>
+        <li>문학 구조는 크게 부르심과 고레스 예고(12–16절), 하나님의 탄식(17–19절), 출바벨론 명령과 출애굽 회상(20–21절), 경고의 후렴(22절)으로 나뉨.</li>
+        <li>12절 "나는 그이니… 처음이요 마지막이라"(아니 후… 아니 리숀 아프 아니 아하론)는 41:4, 44:6과 함께 이사야 40–48장의 핵심 신명 선언을 이룸.</li>
+        <li>17절과 20절의 "구속자/구속하다"는 히브리어 가알(גָּאַל)로, 친족이 값을 치르고 가족을 되찾아오는 '기업 무를 자'의 행위를 가리키는 말임.</li>
+        <li>22절 "악인에게는 평강이 없다"는 57:21에서 거의 그대로 반복되며, 이사야 40–66장을 세 부분으로 나누는 구조적 표지로 흔히 이해됨.</li>
+        <li>16절 후반의 "나"가 선지자인지, 종인지, 메시아인지는 해석이 갈리며, 교회사에서는 성부·성자·성령이 함께 드러나는 본문으로 자주 읽혀 왔음.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-label"><span class="num">4</span>은혜의 관점으로 적용</div>
+    <p>"네가 나의 명령에 주의하였더라면"(18절)이라는 말씀 앞에서 우리는 쉽게 후회의 목록을 꺼내 듭니다. 그때 순종했더라면, 그 선택을 하지 않았더라면 지금 내 삶의 평안이 달랐을 텐데 하는 생각입니다. 그 후회는 금세 "이제라도 잘해서 잃어버린 것을 되찾아야 한다"는 조급한 결심으로 바뀝니다. 평강을 내 노력으로 다시 벌어야 하는 품삯처럼 여기는 것입니다. 그러나 본문은 탄식 바로 다음에 "여호와께서 그의 종 야곱을 구속하셨다"(20절)고 선포합니다. 하나님은 이스라엘이 스스로 회복될 때까지 기다리지 않으시고 먼저 값을 치르셨습니다. 내가 놓친 강은 내가 다시 파는 것이 아니라, 쪼개진 반석이신 그리스도께서 흘려보내시는 것입니다.</p>
+    <ul class="apply-list">
+      <li>오늘 마음에 걸린 지난 불순종 하나를 떠올리되, 그것을 자책의 목록에 올리지 않고 "주님이 이미 구속하셨습니다"라고 고백하며 주님께 넘겨드립니다.</li>
+      <li>뉴스나 주변의 목소리가 크게 들려 불안한 일이 있다면, 그 일 앞에 "처음이요 마지막이신 분"(12절)의 이름을 한 번 소리 내어 붙여 봅니다.</li>
+      <li>내 안에 아직 떠나지 못한 작은 '바벨론' — 습관처럼 의지하는 것 하나 — 를 정하고, 오늘은 두려움이 아니라 구속받은 자의 기쁨으로 그것에서 한 걸음 걸어 나옵니다.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <div class="block-label"><span class="num">5</span>마음에 둘 한 문장</div>
+    <p class="pullquote">내가 놓친 강 같은 평강은 내가 다시 파내는 것이 아니라, 나를 위해 쪼개지신 반석에서 다시 흘러나온다.</p>
+  </section>
+
+  <section class="block">
+    <div class="block-label"><span class="num">6</span>함께 나눌 질문</div>
+    <ul class="questions">
+      <li>"네가 나의 명령에 주의하였더라면"(18절)이라는 하나님의 탄식을 들을 때, 내 삶에서 떠오르는 구체적인 장면은 무엇인가요? 그 장면을 정죄가 아니라 아버지의 애통으로 듣는다면 무엇이 달라질까요?</li>
+      <li>이스라엘에게 바벨론은 익숙해져 버린 포로의 땅이었습니다. 지금 내가 "나오라"는 부르심을 듣고 있지만 편안해서 머물러 있는 자리가 있다면 어디인지 나눠 봅시다.</li>
+    </ul>
+  </section>
+
+  <p class="prayer">
+    처음이요 마지막이신 주님, 세상의 큰 목소리들보다 주님의 말씀을 더 크게 듣게 하소서. 제가 놓쳐 버린 평강을 제 힘으로 되찾으려 애쓰기보다, 이미 저를 구속하신 그리스도에게서 흘러나오는 생수를 받아 마시게 하시고, 오늘 제 안의 바벨론에서 기쁨으로 걸어 나오게 하소서. 예수님의 이름으로 기도합니다. 아멘.
+  </p>
+
+  <footer class="sheet">
+    본문 전문은 각자 성경앱으로 함께 읽어요. 성경 본문·타 해설 저작권 보호를 위해 구절 표기만 하였습니다. 오늘의 본문 참조는 <a href="https://sum.su.or.kr:8888" target="_blank" rel="noopener">성서유니온 &lt;매일성경&gt;</a> 묵상일정을 따릅니다(이사야 48:12–48:22). 위 글은 원 해설을 인용하지 않고 새로 작성한 개인·공동체 나눔용 묵상입니다.
+  </footer>
+
+</div>
+</body>
+</html>
