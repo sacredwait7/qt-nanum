@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 묵상 · 매일성경과 함께</title>
+<style>
+@font-face {
+  font-family: 'DevotionSerif';
+  src: local('Noto Serif KR'), local('Nanum Myeongjo');
+}
+
+:root {
+  --paper: #eff1ee;
+  --paper-raise: #e6e9e4;
+  --ink: #232a2e;
+  --ink-soft: #4b565a;
+  --ink-faint: #7a8488;
+  --accent-gold: #a3721f;
+  --accent-indigo: #46577a;
+  --line: #cfd3cd;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14181b;
+    --paper-raise: #1b2024;
+    --ink: #e7e4da;
+    --ink-soft: #a9b0ae;
+    --ink-faint: #6f7876;
+    --accent-gold: #e3ac5c;
+    --accent-indigo: #8c9ec7;
+    --line: #2a3033;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.75;
+}
+
+.page { max-width: 700px; margin: 0 auto; padding: 0 24px 100px; }
+
+.dawn-rule {
+  height: 4px; width: 100%;
+  background: linear-gradient(90deg, var(--accent-indigo) 0%, var(--accent-gold) 100%);
+}
+
+header.sheet { padding: 56px 0 32px; border-bottom: 1px solid var(--line); }
+
+.eyebrow {
+  font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint);
+  font-variant-numeric: tabular-nums; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap;
+}
+.eyebrow .dot { color: var(--line); }
+
+h1.ref {
+  font-family: 'DevotionSerif', 'Noto Serif KR', 'Nanum Myeongjo', Georgia, serif;
+  font-weight: 600; font-size: clamp(28px, 5vw, 38px); line-height: 1.3;
+  text-wrap: balance; margin: 18px 0 8px; color: var(--ink);
+}
+.ref .range {
+  color: var(--accent-gold); font-weight: 500; font-size: 0.56em; display: block;
+  margin-top: 8px; letter-spacing: 0.01em;
+}
+
+.hook {
+  font-family: 'DevotionSerif', 'Noto Serif KR', serif;
+  font-size: 16.5px; font-style: italic; color: var(--ink-soft);
+  line-height: 1.85; margin: 20px 0 0; max-width: 58ch;
+}
+
+section.block { padding: 36px 0; border-bottom: 1px solid var(--line); }
+section.block:last-of-type { border-bottom: none; }
+
+.block-label {
+  display: flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.1em;
+  color: var(--accent-indigo); font-weight: 600; margin-bottom: 16px;
+}
+.block-label .num {
+  font-family: 'DevotionSerif', 'Noto Serif KR', serif; font-size: 15px; color: var(--accent-gold);
+}
+
+section.block p { margin: 0 0 14px; font-size: 16.5px; color: var(--ink); max-width: 64ch; }
+section.block p:last-child { margin-bottom: 0; }
+section.block p.lede { font-size: 17.5px; color: var(--ink-soft); }
+
+.point-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.point-list li { display: flex; gap: 14px; font-size: 16.5px; max-width: 64ch; }
+.point-list .tag {
+  flex: none; font-family: 'DevotionSerif', 'Noto Serif KR', serif; font-size: 14px;
+  color: var(--accent-gold); padding-top: 1px; min-width: 34px;
+}
+
+.note-box {
+  background: var(--paper-raise); padding: 18px 20px; font-size: 14.5px; color: var(--ink-soft);
+}
+.note-box ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+.note-box li::marker { color: var(--accent-indigo); }
+
+.grace-box {
+  background: var(--paper-raise); border-left: 3px solid var(--accent-gold); padding: 18px 20px;
+  margin-top: 6px; font-size: 16px; color: var(--ink-soft);
+}
+
+.apply-list { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.apply-list li { display: flex; gap: 14px; font-size: 16.5px; }
+.apply-list li::before {
+  content: ''; flex: none; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%;
+  background: var(--accent-gold);
+}
+
+.pullquote {
+  font-family: 'DevotionSerif', 'Noto Serif KR', serif; font-size: clamp(19px, 3vw, 23px);
+  line-height: 1.6; color: var(--ink); text-wrap: balance; margin: 0; padding-left: 20px;
+  border-left: 3px solid var(--accent-indigo);
+}
+
+.questions { list-style: none; margin: 0; padding: 0; counter-reset: q; display: flex; flex-direction: column; gap: 16px; }
+.questions li {
+  counter-increment: q; display: flex; gap: 14px; font-size: 16.5px; max-width: 62ch;
+}
+.questions li::before {
+  content: counter(q); flex: none; width: 24px; height: 24px; border-radius: 50%;
+  border: 1px solid var(--accent-gold); color: var(--accent-gold); font-size: 12.5px;
+  display: flex; align-items: center; justify-content: center; font-family: 'DevotionSerif', serif;
+}
+
+.prayer {
+  font-family: 'DevotionSerif', 'Noto Serif KR', serif; font-size: 16px; line-height: 1.9;
+  color: var(--ink-soft); padding: 26px 0 4px;
+}
+
+footer.sheet { padding-top: 32px; font-size: 12.5px; color: var(--ink-faint); line-height: 1.8; }
+footer.sheet a { color: var(--accent-indigo); }
+
+.back-nav { font-size: 13px; padding: 20px 0 0; margin: 0; }
+.back-nav a { color: var(--accent-indigo); text-decoration: none; }
+.back-nav a:hover { text-decoration: underline; }
+.back-nav .sep { color: var(--line); margin: 0 8px; }
+
+@media (max-width: 480px) {
+  header.sheet { padding: 40px 0 28px; }
+  section.block { padding: 28px 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="dawn-rule"></div>
+<div class="page">
+
+  <p class="back-nav"><a href="index.html">← 지난 묵상 목록</a><span class="sep">·</span><a href="../index.html">오늘의 묵상 →</a></p>
+
+  <header class="sheet">
+    <div class="eyebrow">
+      <span>매일성경 묵상</span><span class="dot">·</span><span>2026.12.28 (월)</span>
+      <span class="dot">·</span><span>폐허에서 부르는 이름, 아버지</span>
+    </div>
+    <h1 class="ref">하늘을 가르고 내려오소서 — 진흙이 아버지를 부르다<span class="range">이사야(Isaiah) 63:15–64:12</span></h1>
+    <p class="hook">
+      주의 열성과 능하신 행동이 이제 어디 있느냐고 묻는 입술이(63:15)<br>
+      그래도 주는 우리 아버지시라 부르고(63:16)<br>
+      우리의 의는 다 더러운 옷 같다고 엎드린 손이(64:6)<br>
+      우리는 진흙이요 주는 토기장이시라며 다시 그 손을 붙듭니다(64:8).
+    </p>
+  </header>
+
+  <section class="block">
+    <div class="block-label"><span class="num">1</span>복음주의 관점</div>
+    <p class="lede">오늘 본문은 폐허 한가운데서 드리는 공동체의 탄식 기도입니다. 기도는 "하늘에서 굽어 살피시며"라는 간구로 시작하여 곧 아픈 질문으로 이어집니다. "주의 열성과 주의 능하신 행동이 이제 어디 있나이까"(63:15). 하나님의 사랑이 그친 것처럼 느껴진다고 그들은 숨김없이 말합니다. 성경은 이런 말을 불신앙이라며 지우지 않고 기도로 남겨 두었습니다. 믿음은 아무렇지 않은 척하는 능력이 아니라, 하나님이 멀게 느껴질 때에도 그 느낌을 들고 하나님께 가는 것입니다.</p>
+    <p>그들이 붙드는 근거는 하나입니다. "주는 우리 아버지시라"(16절). 아브라함이 우리를 모르고 이스라엘이 우리를 인정하지 않을지라도, 주는 옛날부터 우리의 구속자라는 것입니다. 자랑스러운 혈통도, 조상의 이름도 더는 기댈 곳이 되지 못합니다. 사람의 인정이 모두 거두어진 자리에서 남는 것은 하나님이 스스로 맺으신 관계뿐입니다. 이어 그들은 "어찌하여 우리로 주의 길에서 떠나게 하시며"(17절)라고 묻습니다. 책임을 하나님께 떠넘기는 말처럼 들리지만, 뒤에서 자기 죄를 분명히 고백하는 것을 보면(64:5–7) 이는 핑계가 아닙니다. 굳어진 마음을 스스로 돌이킬 힘조차 없으니 "돌아오시옵소서"라고 매달리는 절박함입니다.</p>
+    <p>그래서 기도는 위를 향해 터져 나옵니다. "원하건대 주는 하늘을 가르고 강림하시고"(64:1). 땅에서 올라갈 길이 없으니 하늘이 찢어져야 한다는 외침입니다. 그들은 산들이 진동하던 옛 일을 기억하며(3절), "자기를 앙망하는 자를 위하여" 일하시는 신은 주밖에 없다고 고백합니다(4절). 다른 신들은 사람의 수고를 요구하지만, 이 하나님은 기다리는 사람을 위해 친히 일하십니다. 눈앞의 폐허가 보여 주는 결론과 말씀이 증언하는 하나님이 서로 다를 때, 이 기도는 말씀 편에 섭니다.</p>
+    <p>그러나 하나님의 오심을 구하는 순간, 자신의 실상도 드러납니다. "우리는 다 부정한 자 같아서 우리의 의는 다 더러운 옷 같으며"(6절). 본문은 악행뿐 아니라 '의'까지 더럽다고 말합니다. 내세울 만하다고 여긴 것조차 하나님 앞에 입고 설 옷이 되지 못합니다. 우리는 잎사귀처럼 시들고, 죄악은 바람처럼 우리를 몰아갑니다. 게다가 "스스로 분발하여 주를 붙잡는 자가 없사오니"(7절)라고 합니다. 문제는 노력의 부족만이 아니라, 하나님을 붙잡을 마음조차 우리에게서 저절로 나오지 않는다는 데 있습니다.</p>
+    <p>본문의 무게중심은 바로 그 다음 말에 있습니다. "그러나 여호와여, 이제 주는 우리 아버지시니이다 우리는 진흙이요 주는 토기장이시니"(8절). 죄의 고백이 절망으로 끝나지 않고 '그러나'로 돌아섭니다. 그들이 나아진 것이 아니라 하나님이 여전히 아버지이시기 때문입니다. 성전은 불탔고(11절), 기도는 "아직도 가만히 하시려 하시나이까"(12절)라는 물음으로 끝납니다. 답은 아직 들리지 않습니다. 그럼에도 응답 없는 시간의 끝까지 이 기도를 지탱하는 확신이 있습니다. 우리는 주의 손으로 지으신 것이며, 주의 백성이라는 사실입니다(8–9절).</p>
+  </section>
+
+  <section class="block">
+    <div class="block-label"><span class="num">2</span>하나님의 구속사 관점</div>
+    <p class="lede">폐허에서 올린 이 기도는 대답 없이 끝나는 듯 보입니다. 그러나 성탄을 막 지난 우리는 하나님이 이 기도에 어떻게 응답하셨는지 압니다. 하늘은 정말로 갈라졌고, 하나님은 정말로 내려오셨습니다.</p>
+    <ul class="point-list">
+      <li><span class="tag">첫째</span><span>63:16 "주는 우리 아버지시라" — 구약에서 드물게 들리던 이 호칭은 예수님이 "하늘에 계신 우리 아버지여"(마 6:9)라고 가르치심으로 제자들의 일상적인 기도가 되었습니다. 하나님은 아들을 보내어 우리를 속량하시고, 아들의 영을 우리 마음에 보내사 "아빠 아버지"라 부르게 하셨습니다(갈 4:4–6).</span></li>
+      <li><span class="tag">둘째</span><span>64:1 "하늘을 가르고 강림하시고" — 마가는 예수님이 세례받으실 때 "하늘이 갈라짐"을 보셨다고 기록합니다(막 1:10). 산을 진동시키는 위엄을 구하던 백성에게, 하나님은 육신이 되어 우리 가운데 거하시는 아들로 오셨습니다(요 1:14).</span></li>
+      <li><span class="tag">셋째</span><span>64:4 귀로 들은 자도 눈으로 본 자도 없는 하나님의 일 — 바울은 이 구절을 떠올리게 하는 말로, 하나님이 자기를 사랑하는 자들을 위하여 예비하신 지혜를 전합니다(고전 2:9). 그 문맥에서 감추어졌던 지혜는 십자가에 못 박히신 영광의 주이십니다(고전 2:7–8).</span></li>
+      <li><span class="tag">넷째</span><span>64:6 "우리의 의는 다 더러운 옷 같으며" — 하나님은 더러운 옷을 입은 대제사장 여호수아에게서 그 옷을 벗기고 아름다운 옷을 입히셨습니다(슥 3:3–4). 이 교환은 죄를 알지도 못하신 이가 우리를 대신하여 죄로 삼아지심으로 이루어졌고(고후 5:21), 이제 우리는 "내가 가진 의"가 아니라 그리스도를 믿음으로 받은 의를 입습니다(빌 3:9).</span></li>
+      <li><span class="tag">다섯째</span><span>64:8 "우리는 진흙이요 주는 토기장이시니" — 창조주의 손은 망가진 것을 버리지 않고 새로 빚으십니다. 우리는 "그리스도 예수 안에서 선한 일을 위하여 지으심을 받은 자"(엡 2:10)이며, 보배를 담은 질그릇입니다(고후 4:7).</span></li>
+      <li><span class="tag">여섯째</span><span>64:9–11 죄악을 영원히 기억하지 말아 달라는 간구와 불탄 성전 — 새 언약은 "그들의 죄를 다시 기억하지 아니하리라"(히 8:12)는 약속으로 응답합니다. 무너진 성전의 자리에는 사흘 만에 일으켜지신 참 성전이 서셨고(요 2:19–21), 마침내 하나님의 장막이 사람들과 함께 있게 됩니다(계 21:3).</span></li>
+    </ul>
+    <p style="margin-top:18px">그러므로 이 본문은 구속사의 긴 밤에 울린 기도입니다. 백성은 하나님께 잠잠하지 마시라고 구했고, 하나님은 아들 안에서 가장 분명하게 말씀하셨습니다. 하늘을 가르고 오신 그리스도께서 우리의 더러운 옷을 대신 짊어지시고 우리를 아버지의 자녀로 세우셨습니다. 이제 우리는 다시 오실 주님을 기다리며 같은 기도를 드리되, 이미 한 번 응답받은 사람으로 드립니다.</p>
+  </section>
+
+  <section class="block">
+    <div class="block-label"><span class="num">3</span>주석 노트 (핵심만)</div>
+    <div class="note-box">
+      <ul>
+        <li>본문은 63:7에서 시작해 64:12까지 이어지는 공동체 탄식시의 후반부로, 앞부분의 은혜 회상(63:7–14)이 간구의 토대가 됨.</li>
+        <li>흐름은 살펴 달라는 간구(63:15–19), 강림의 요청(64:1–5상), 죄의 고백(64:5하–7), 아버지께 드리는 마지막 호소(64:8–12)로 나눌 수 있음.</li>
+        <li>64:1의 "가르고"(카라, קָרַע)는 옷을 찢을 때에도 쓰는 동사이며, 히브리어 본문에서는 이 구절이 63:19의 후반부에 속해 장절 번호가 한 절씩 다름.</li>
+        <li>"아버지"라는 부름이 63:16에 두 번, 64:8에 한 번 나와 탄식 전체를 관계의 언어로 묶음.</li>
+        <li>기도는 해답이 아닌 질문으로 끝나며, 하나님의 대답은 65장에서 이어지므로 탄식의 무게를 서둘러 지우지 않고 읽는 것이 좋음.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-label"><span class="num">4</span>은혜의 관점으로 적용</div>
+    <p>한 해의 끝자락에서 우리는 자신을 결산합니다. 이루지 못한 일, 식어 버린 기도, 되풀이한 잘못을 세다 보면 '이런 모습으로 하나님께 가도 될까' 하는 불안이 올라옵니다. 그래서 조금 더 나은 사람이 된 다음에 나아가려 하고, 그나마 잘한 일을 골라 입고 하나님 앞에 서려 합니다. 그 뿌리에는 내 상태가 하나님과의 관계를 결정한다는 생각이 있습니다. 그러나 본문은 가장 좋은 옷조차 더럽다고 말한 바로 다음에 "주는 우리 아버지시니이다"라고 부릅니다. 자격을 갖추어서 부른 것이 아닙니다. 그리스도께서 이미 하늘을 가르고 내려오셔서 나의 더러운 옷을 담당하시고 자신의 의를 입혀 주셨습니다. 나는 스스로를 빚어 완성해야 하는 토기장이가 아니라, 아버지의 손안에 있는 진흙입니다.</p>
+    <ul class="apply-list">
+      <li>올해 가장 부끄러운 일 하나를 변명 없이 아버지께 말씀드리고, 이어서 "그러나 주는 제 아버지이십니다"라고 소리 내어 고백합니다.</li>
+      <li>하나님이 잠잠하신 것 같은 문제 하나를 괜찮은 척 덮어 두지 않고, "어디 계십니까"라는 솔직한 한 문장 기도로 가져갑니다.</li>
+      <li>새해 계획을 세우기 전에 5분간 손을 펴고 앉아, "저를 고치는 일을 제가 떠맡지 않겠습니다. 주님이 빚어 주십시오"라고 기도합니다.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <div class="block-label"><span class="num">5</span>마음에 둘 한 문장</div>
+    <p class="pullquote">나는 깨끗해져서 아버지를 부르는 것이 아니다. 하늘을 가르고 내려오신 분이 있기에, 더러운 옷을 입은 채로도 아버지를 부를 수 있다.</p>
+  </section>
+
+  <section class="block">
+    <div class="block-label"><span class="num">6</span>함께 나눌 질문</div>
+    <ul class="questions">
+      <li>올해 "주의 열성과 능하신 행동이 이제 어디 있나이까"(63:15)라고 묻고 싶었던 순간은 언제였나요? 그때 그 마음을 하나님께 말씀드렸나요, 아니면 혼자 삼켰나요?</li>
+      <li>하나님 앞에서 내가 은근히 내세우고 싶은 '나의 의'(64:6)는 무엇인가요? 그것을 내려놓고 "우리는 진흙이요"(64:8)라고 고백한다면, 지금 내 삶의 어느 부분을 주님의 손에 맡기고 싶나요?</li>
+    </ul>
+  </section>
+
+  <p class="prayer">
+    하늘을 가르고 우리에게 내려오신 주님, 내세울 의가 없는 저희가 그리스도의 옷을 입고 아버지를 부릅니다. 주님이 잠잠하신 것 같은 날에도 저희가 주의 손으로 지으신 주의 백성임을 잊지 않게 하소서. 굳어진 마음을 다시 부드러운 진흙으로 만지시고, 저물어 가는 이 한 해도 토기장이의 손에 맡기게 하소서. 예수님의 이름으로 기도합니다. 아멘.
+  </p>
+
+  <footer class="sheet">
+    본문 전문은 각자 성경앱으로 함께 읽어요. 성경 본문·타 해설 저작권 보호를 위해 구절 표기만 하였습니다. 오늘의 본문 참조는 <a href="https://sum.su.or.kr:8888" target="_blank" rel="noopener">성서유니온 &lt;매일성경&gt;</a> 묵상일정을 따릅니다(이사야 63:15–64:12). 위 글은 원 해설을 인용하지 않고 새로 작성한 개인·공동체 나눔용 묵상입니다.
+  </footer>
+
+</div>
+</body>
+</html>
