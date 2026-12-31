@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 묵상 · 매일성경과 함께</title>
+<style>
+@font-face {
+  font-family: 'DevotionSerif';
+  src: local('Noto Serif KR'), local('Nanum Myeongjo');
+}
+
+:root {
+  --paper: #eff1ee;
+  --paper-raise: #e6e9e4;
+  --ink: #232a2e;
+  --ink-soft: #4b565a;
+  --ink-faint: #7a8488;
+  --accent-gold: #a3721f;
+  --accent-indigo: #46577a;
+  --line: #cfd3cd;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14181b;
+    --paper-raise: #1b2024;
+    --ink: #e7e4da;
+    --ink-soft: #a9b0ae;
+    --ink-faint: #6f7876;
+    --accent-gold: #e3ac5c;
+    --accent-indigo: #8c9ec7;
+    --line: #2a3033;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.75;
+}
+
+.page { max-width: 700px; margin: 0 auto; padding: 0 24px 100px; }
+
+.dawn-rule {
+  height: 4px; width: 100%;
+  background: linear-gradient(90deg, var(--accent-indigo) 0%, var(--accent-gold) 100%);
+}
+
+header.sheet { padding: 56px 0 32px; border-bottom: 1px solid var(--line); }
+
+.eyebrow {
+  font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint);
+  font-variant-numeric: tabular-nums; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap;
+}
+.eyebrow .dot { color: var(--line); }
+
+h1.ref {
+  font-family: 'DevotionSerif', 'Noto Serif KR', 'Nanum Myeongjo', Georgia, serif;
+  font-weight: 600; font-size: clamp(28px, 5vw, 38px); line-height: 1.3;
+  text-wrap: balance; margin: 18px 0 8px; color: var(--ink);
+}
+.ref .range {
+  color: var(--accent-gold); font-weight: 500; font-size: 0.56em; display: block;
+  margin-top: 8px; letter-spacing: 0.01em;
+}
+
+.hook {
+  font-family: 'DevotionSerif', 'Noto Serif KR', serif;
+  font-size: 16.5px; font-style: italic; color: var(--ink-soft);
+  line-height: 1.85; margin: 20px 0 0; max-width: 58ch;
+}
+
+section.block { padding: 36px 0; border-bottom: 1px solid var(--line); }
+section.block:last-of-type { border-bottom: none; }
+
+.block-label {
+  display: flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.1em;
+  color: var(--accent-indigo); font-weight: 600; margin-bottom: 16px;
+}
+.block-label .num {
+  font-family: 'DevotionSerif', 'Noto Serif KR', serif; font-size: 15px; color: var(--accent-gold);
+}
+
+section.block p { margin: 0 0 14px; font-size: 16.5px; color: var(--ink); max-width: 64ch; }
+section.block p:last-child { margin-bottom: 0; }
+section.block p.lede { font-size: 17.5px; color: var(--ink-soft); }
+
+.point-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.point-list li { display: flex; gap: 14px; font-size: 16.5px; max-width: 64ch; }
+.point-list .tag {
+  flex: none; font-family: 'DevotionSerif', 'Noto Serif KR', serif; font-size: 14px;
+  color: var(--accent-gold); padding-top: 1px; min-width: 34px;
+}
+
+.note-box {
+  background: var(--paper-raise); padding: 18px 20px; font-size: 14.5px; color: var(--ink-soft);
+}
+.note-box ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+.note-box li::marker { color: var(--accent-indigo); }
+
+.grace-box {
+  background: var(--paper-raise); border-left: 3px solid var(--accent-gold); padding: 18px 20px;
+  margin-top: 6px; font-size: 16px; color: var(--ink-soft);
+}
+
+.apply-list { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.apply-list li { display: flex; gap: 14px; font-size: 16.5px; }
+.apply-list li::before {
+  content: ''; flex: none; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%;
+  background: var(--accent-gold);
+}
+
+.pullquote {
+  font-family: 'DevotionSerif', 'Noto Serif KR', serif; font-size: clamp(19px, 3vw, 23px);
+  line-height: 1.6; color: var(--ink); text-wrap: balance; margin: 0; padding-left: 20px;
+  border-left: 3px solid var(--accent-indigo);
+}
+
+.questions { list-style: none; margin: 0; padding: 0; counter-reset: q; display: flex; flex-direction: column; gap: 16px; }
+.questions li {
+  counter-increment: q; display: flex; gap: 14px; font-size: 16.5px; max-width: 62ch;
+}
+.questions li::before {
+  content: counter(q); flex: none; width: 24px; height: 24px; border-radius: 50%;
+  border: 1px solid var(--accent-gold); color: var(--accent-gold); font-size: 12.5px;
+  display: flex; align-items: center; justify-content: center; font-family: 'DevotionSerif', serif;
+}
+
+.prayer {
+  font-family: 'DevotionSerif', 'Noto Serif KR', serif; font-size: 16px; line-height: 1.9;
+  color: var(--ink-soft); padding: 26px 0 4px;
+}
+
+footer.sheet { padding-top: 32px; font-size: 12.5px; color: var(--ink-faint); line-height: 1.8; }
+footer.sheet a { color: var(--accent-indigo); }
+
+.back-nav { font-size: 13px; padding: 20px 0 0; margin: 0; }
+.back-nav a { color: var(--accent-indigo); text-decoration: none; }
+.back-nav a:hover { text-decoration: underline; }
+.back-nav .sep { color: var(--line); margin: 0 8px; }
+
+@media (max-width: 480px) {
+  header.sheet { padding: 40px 0 28px; }
+  section.block { padding: 28px 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="dawn-rule"></div>
+<div class="page">
+
+  <p class="back-nav"><a href="index.html">← 지난 묵상 목록</a><span class="sep">·</span><a href="../index.html">오늘의 묵상 →</a></p>
+
+  <header class="sheet">
+    <div class="eyebrow">
+      <span>매일성경 묵상</span><span class="dot">·</span><span>2026.12.31 (목)</span>
+      <span class="dot">·</span><span>말씀 앞에 떠는 마음</span>
+    </div>
+    <h1 class="ref">하늘을 보좌 삼으신 분이 돌보시는 한 사람<span class="range">이사야(Isaiah) 66:1–66:24</span></h1>
+    <p class="hook">
+      하늘이 보좌요 땅이 발판이신 분이(66:1)<br>
+      가난한 마음으로 말씀 앞에 떠는 한 사람을 돌보시고(66:2),<br>
+      어머니가 자식을 위로하듯 품에 안으시며(66:13)<br>
+      먼 섬들까지 불러 모아 당신의 영광을 보게 하십니다(66:18–19).
+    </p>
+  </header>
+
+  <section class="block">
+    <div class="block-label"><span class="num">1</span>복음주의 관점</div>
+    <p class="lede">한 해의 마지막 날, 이사야서도 마지막 장에 이릅니다. 하나님은 먼저 우리의 시선을 들어 올리십니다. "하늘은 나의 보좌요 땅은 나의 발판이니 너희가 나를 위하여 무슨 집을 지으랴"(1절). 모든 것이 그분의 손에서 나왔으니, 우리가 무엇을 지어 드려도 하나님의 모자람을 채워 드릴 수는 없습니다. 그런데 이 크신 분의 눈길이 뜻밖의 곳에 머뭅니다. "마음이 가난하고 심령에 통회하며 내 말을 듣고 떠는 자"(2절)입니다. 하나님은 큰 건물보다 말씀 앞에 낮아진 한 사람을 눈여겨보십니다.</p>
+    <p>3–4절은 정반대의 모습을 보여 줍니다. 소를 잡고 어린양을 드리고 분향하는 손은 분주한데, 하나님은 그 제사를 살인과 우상숭배에 견주십니다. 제사 자체가 악해서가 아닙니다. "자기의 길을 택하며" 하나님이 불러도 대답하지 않았기 때문입니다. 예배의 자리에 있으면서도 말씀은 듣지 않을 수 있습니다. 순종 없는 열심은 하나님께 가까이 가는 길이 아니라, 하나님을 피해 숨는 그럴듯한 방법이 되기도 합니다.</p>
+    <p>그래서 말씀 앞에 떠는 이들은 때로 외롭습니다. 5절에서 그들을 미워하고 쫓아낸 사람은 이방인이 아니라 "너희 형제"였습니다. 그것도 하나님의 이름을 내세우며, 어디 너희가 기뻐하는 꼴을 보자고 비웃었습니다. 다수의 목소리가 확신에 차 있을 때 말씀을 붙드는 일은 어리석어 보입니다. 그러나 누가 옳은지는 목소리의 크기로 정해지지 않습니다. 하나님은 떠는 자들에게 다시 "그의 말씀을 들을지어다"라고 하십니다. 흔들릴 때 돌아갈 자리는 여론도 내 기분도 아닌, 처음 나를 떨게 했던 그 말씀입니다.</p>
+    <p>7–14절에서 말씀은 놀라운 기쁨으로 바뀝니다. 시온은 진통하기도 전에 아이를 낳고, 한 민족이 순식간에 태어납니다. 사람의 힘으로 설명할 수 없는 출생입니다. 태를 여신 하나님이 해산하게 하지 않으시겠느냐는 물음(9절)은, 시작하신 일을 반드시 마치신다는 약속입니다. 이어 하나님은 "어머니가 자식을 위로함 같이 내가 너희를 위로할 것인즉"(13절)이라고 하십니다. 하늘을 보좌로 삼으신 분의 품이 이토록 가깝습니다. 평강은 강같이 흐르고, 말랐던 뼈는 풀처럼 되살아납니다(12, 14절).</p>
+    <p>본문은 심판도 감추지 않습니다. 여호와께서 불에 둘러싸여 오시고(15절), 책은 꺼지지 않는 불의 장면으로 닫힙니다(24절). 이 무거운 말씀을 서둘러 지나치지 말아야 합니다. 하나님을 끝내 거절하는 일은 결코 가볍지 않습니다. 동시에 말씀 앞에 떠는 이들에게는 흔들리지 않을 확언이 주어집니다. 새 하늘과 새 땅이 항상 있는 것같이 "너희 자손과 너희 이름이 항상 있으리라"(22절). 해는 저물어도, 하나님 앞에 있는 이름은 저물지 않습니다.</p>
+  </section>
+
+  <section class="block">
+    <div class="block-label"><span class="num">2</span>하나님의 구속사 관점</div>
+    <p class="lede">이사야의 마지막 장은 성전과 시온, 열방과 새 창조를 한자리에 모읍니다. 흩어져 보이는 이 주제들은 그리스도 안에서 하나로 만납니다.</p>
+    <ul class="point-list">
+      <li><span class="tag">첫째</span><span>66:1 "무슨 집을 지으랴" — 스데반은 이 말씀을 인용하며 하나님은 손으로 지은 곳에 갇히지 않으신다고 증언했습니다(행 7:48–50). 예수님은 자기 몸을 가리켜 성전이라 하셨고(요 2:19–21), 이제 그분 안에서 우리가 하나님이 거하실 처소로 함께 지어져 갑니다(엡 2:22).</span></li>
+      <li><span class="tag">둘째</span><span>66:2 가난하고 통회하는 자 — 예수님은 산 위에서 "심령이 가난한 자는 복이 있나니"(마 5:3)라고 입을 여셨습니다. 그리고 친히 마음이 온유하고 겸손한 분으로 오셔서(마 11:29), 아버지의 말씀에 끝까지 순종하셨습니다.</span></li>
+      <li><span class="tag">셋째</span><span>66:7–8 하루에 태어난 나라 — 오순절에 말씀을 받은 사람이 하루에 삼천 명이나 더해진 장면을 떠올리게 합니다(행 2:41). 하나님의 백성은 사람의 뜻이 아니라 하나님께로부터 납니다(요 1:13). 바울이 말한 "위에 있는 예루살렘", 곧 우리 어머니의 자녀들입니다(갈 4:26–27).</span></li>
+      <li><span class="tag">넷째</span><span>66:13 어머니 같은 위로 — "내 백성을 위로하라"(40:1)로 열린 약속이 여기서 다시 울립니다. 시므온은 "이스라엘의 위로"를 기다리다 아기 예수를 품에 안았고(눅 2:25–28), 우리는 그리스도로 말미암아 넘치는 위로를 받습니다(고후 1:5).</span></li>
+      <li><span class="tag">다섯째</span><span>66:19–21 먼 섬들로 보냄받은 이들과 열방에서 세워지는 제사장 — 부활하신 주님은 제자들을 땅끝까지 보내셨고(행 1:8), 바울은 이방인을 하나님이 받으실 제물로 드리는 일을 자신의 제사장 직분이라 불렀습니다(롬 15:16). 멀리 있던 우리도 왕 같은 제사장이 되었습니다(벧전 2:9).</span></li>
+      <li><span class="tag">여섯째</span><span>66:24 꺼지지 않는 불 — 예수님은 이 구절을 직접 들어 죄의 끝을 경고하셨습니다(막 9:47–48). 그렇게 경고하신 분이 우리를 위하여 저주를 받으셨고, 다가올 진노에서 우리를 건지십니다(살전 1:10).</span></li>
+    </ul>
+    <p style="margin-top:18px">이렇게 오늘 본문은 이사야서의 끝이면서 더 큰 이야기로 열린 문입니다. 하늘 보좌의 하나님이 낮은 우리에게 오셔서 참 성전이 되셨고, 그분을 통해 열방이 모이며, 마침내 "모든 혈육이" 새 창조 안에서 하나님 앞에 나아와 예배할 것입니다(23절). 각 나라와 족속과 백성과 방언에서 나온 큰 무리가 어린양 앞에 서는 날(계 7:9), 이 마지막 장은 온전히 이루어집니다.</p>
+  </section>
+
+  <section class="block">
+    <div class="block-label"><span class="num">3</span>주석 노트 (핵심만)</div>
+    <div class="note-box">
+      <ul>
+        <li>66장은 이사야서의 결론으로, 하늘과 땅, 헛된 제사, 시온, 열방의 순례 등 1–2장의 주제를 다시 불러옴.</li>
+        <li>흐름은 참된 예배자와 거짓 예배(1–6절), 시온의 해산과 위로(7–14절), 불로 임하는 심판(15–17절), 열방의 모임과 영원한 예배(18–24절)로 나눌 수 있음.</li>
+        <li>2절과 5절의 "떠는 자"는 히브리어 '하레드'(חָרֵד)로, 여기서는 말씀을 무겁게 받는 경외의 태도를 가리킴.</li>
+        <li>13절에는 '위로하다'(나함, נחם)라는 어근이 세 번 거듭 나와 위로의 확실함을 강조함.</li>
+        <li>유대교 회당에서는 24절을 읽은 뒤 23절을 다시 읽어 예배의 소망으로 끝맺는 전통이 있으며, 심판의 무게와 소망을 함께 붙드는 균형을 보여 줌.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-label"><span class="num">4</span>은혜의 관점으로 적용</div>
+    <p>한 해의 끝에 서면 저절로 결산을 하게 됩니다. 이룬 것과 이루지 못한 것을 세어 보고, 하나님 앞에 내놓을 만한 것이 있는지 찾습니다. 통독은 끝내지 못했고, 기도는 자주 끊겼고, 미안한 얼굴도 떠오릅니다. 그 불안의 뿌리에는 '무언가 지어 드려야 하나님이 나를 봐 주실 것'이라는 생각이 있습니다. 그러나 하나님은 "내 손이 이 모든 것을 지었으므로"(2절)라고 하십니다. 그분은 내 실적이 필요한 분이 아닙니다. 가난한 마음도 새로 쌓아야 할 자격이 아니라, 내놓을 것이 없다고 인정하는 빈손입니다. 그리스도께서 이미 참 성전이 되어 하나님께 가는 길을 여셨기에, 나는 빈손 그대로 품에 안겨 한 해를 마칠 수 있습니다.</p>
+    <ul class="apply-list">
+      <li>오늘 밤 올해의 성적표를 매기는 대신, 이루지 못한 일 하나를 소리 내어 말하고 "그래도 주님이 저를 돌보십니다"(66:2)라고 고백합니다.</li>
+      <li>올해 나를 멈추게 했던 말씀 한 구절을 찾아 다시 천천히 읽고, 새해 첫날 아침에 볼 수 있는 곳에 적어 둡니다.</li>
+      <li>힘든 한 해를 보낸 한 사람에게 조언은 빼고 위로만 담은 짧은 메시지를 보냅니다. 내가 받은 위로를 그대로 흘려보냅니다.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <div class="block-label"><span class="num">5</span>마음에 둘 한 문장</div>
+    <p class="pullquote">하늘도 다 담지 못하는 하나님이, 내놓을 것 없는 내 마음을 눈여겨보신다. 나는 올해를 성적표가 아니라 그분의 품 안에서 마친다.</p>
+  </section>
+
+  <section class="block">
+    <div class="block-label"><span class="num">6</span>함께 나눌 질문</div>
+    <ul class="questions">
+      <li>올해 하나님의 말씀 앞에서 마음이 떨리거나 멈춰 섰던 때(66:2)는 언제였나요? 그 말씀은 나의 무엇을 바꾸었고, 아직 대답하지 못한 부분은 무엇인가요?</li>
+      <li>"어머니가 자식을 위로함 같이"(66:13)라는 말씀을 들을 때, 올 한 해 중 하나님의 위로가 가장 필요한 장면은 어디인가요? 새해에 그 위로를 전해 주고 싶은 사람은 누구인가요?</li>
+    </ul>
+  </section>
+
+  <p class="prayer">
+    하늘을 보좌로 삼으시고도 가난한 마음을 돌보시는 하나님, 내세울 것을 찾느라 주님의 음성을 놓쳤던 한 해를 용서하소서. 지친 저희를 어머니처럼 위로하시고, 시작하신 일을 마치시는 주님을 믿으며 이 해를 평안히 닫게 하소서. 새해에도 말씀 앞에 떠는 마음을 주시고, 모든 민족이 주 앞에 예배할 그날을 바라보며 걷게 하소서. 예수님의 이름으로 기도합니다. 아멘.
+  </p>
+
+  <footer class="sheet">
+    본문 전문은 각자 성경앱으로 함께 읽어요. 성경 본문·타 해설 저작권 보호를 위해 구절 표기만 하였습니다. 오늘의 본문 참조는 <a href="https://sum.su.or.kr:8888" target="_blank" rel="noopener">성서유니온 &lt;매일성경&gt;</a> 묵상일정을 따릅니다(이사야 66:1–66:24). 위 글은 원 해설을 인용하지 않고 새로 작성한 개인·공동체 나눔용 묵상입니다.
+  </footer>
+
+</div>
+</body>
+</html>
